@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>POST Test</title>
+  </head>
+  <body>
+    <h2>POST Test Page</h2>
+    <button id="test-post">Send POST /api/refresh</button>
+
+    <script>
+      const API_URL = "https://your-backend.up.railway.app/api/refresh";
+
+      document.getElementById("test-post").onclick = async () => {
+        try {
+          const res = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ dummy: true }),
+            credentials: "include", // send cookies if any
+          });
+
+          const data = await res.json();
+          console.log("Response:", data);
+          alert(JSON.stringify(data));
+        } catch (err) {
+          console.error("Error:", err);
+          alert("Error! Check console.");
+        }
+      };
+    </script>
+  </body>
+</html>
